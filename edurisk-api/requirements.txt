@@ -1,0 +1,9 @@
+# Versions figees : le modele a ete entraine avec scikit-learn 1.6.1 et lightgbm 4.6.0 (voir models/versions.json)
+fastapi==0.165.2
+uvicorn==0.56.0
+scikit-learn==1.6.1
+lightgbm==4.6.0
+pandas==2.2.3
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0

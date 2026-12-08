@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduRisk · {% block titre %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="{% url 'accueil' %}"><span class="logo-pastille">E</span>EduRisk</a>
+    <nav>
+      <a href="{% url 'accueil' %}" class="{% if page == 'accueil' %}actif{% endif %}">Diagnostic</a>
+      <a href="{% url 'priorites' %}" class="{% if page == 'priorites' %}actif{% endif %}">Priorités</a>
+      <a href="{% url 'modele' %}" class="{% if page == 'modele' %}actif{% endif %}">Le modèle</a>
+    </nav>
+    <span id="sante" class="sante" title="État de l'API de prédiction"><i></i><span>API…</span></span>
+  </header>
+  <main>{% block contenu %}{% endblock %}</main>
+  <footer>
+    Données : Liste des établissements scolaires publics (MEN, avril 2011), data.gov.ma ·
+    Modèle edurisk@production (MLflow) servi par une API FastAPI sécurisée · Adam SAHTELLIL, 5IASDR
+  </footer>
+  <script src="{% static 'js/sante.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

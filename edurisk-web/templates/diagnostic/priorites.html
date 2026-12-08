@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Priorités d'investissement{% endblock %}
+{% block contenu %}
+<section class="intro">
+  <h1>Où un lycée « manque »-t-il ?</h1>
+  <p>Ces communes <strong>n'ont pas de lycée</strong>, alors que leur profil ressemble à celui des communes qui en ont un
+     (risque estimé faible). Ce sont des candidates prioritaires pour un investissement.
+     Les risques sont calculés « hors échantillon » : chaque commune est notée par un modèle qui ne l'a pas vue.</p>
+</section>
+
+<form method="get" class="filtre">
+  <label>Région
+    <select name="region" onchange="this.form.submit()">
+      <option value="">Toutes les régions</option>
+      {% for r in regions %}<option {% if r == region %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+  </label>
+</form>
+
+<div class="grille">
+  <section class="carte">
+    <h2>Communes sans lycée au profil « équipé »</h2>
+    <table class="tableau">
+      <thead><tr><th>Commune</th><th>Province</th><th>Primaires</th><th>Collèges</th><th>Risque estimé</th></tr></thead>
+      <tbody>
+      {% for c in manquants %}
+        <tr><td><strong>{{ c.commune }}</strong><br><small>{{ c.type_commune }}</small></td><td>{{ c.province }}</td>
+          <td>{{ c.nb_primaire }}</td><td>{{ c.nb_college }}</td>
+          <td><span class="pastille {% if c.risque < 0.5 %}vert{% elif c.risque < 0.8 %}orange{% else %}rouge{% endif %}">{{ c.risque|floatformat:2 }}</span></td></tr>
+      {% empty %}<tr><td colspan="5">Aucune commune.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="carte">
+    <h2>Part des communes sans lycée, par région</h2>
+    <ul class="barres">
+      {% for s in stats %}
+        <li class="{% if s.region == region %}choisie{% endif %}"><span class="etiquette">{{ s.region }}</span>
+          <span class="barre"><i style="width: {{ s.pct_sans_lycee }}%"></i></span>
+          <span class="valeur">{{ s.pct_sans_lycee }} %</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

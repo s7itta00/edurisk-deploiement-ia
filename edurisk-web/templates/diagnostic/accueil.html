@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% load static %}
+{% block titre %}Diagnostic d'une commune{% endblock %}
+{% block contenu %}
+<section class="intro">
+  <h1>Le parcours scolaire peut-il continuer jusqu'au lycée ?</h1>
+  <p>Choisissez une commune (ou saisissez une offre scolaire) : le modèle estime le risque qu'aucun lycée
+     public ne soit accessible dans la commune, et explique pourquoi.</p>
+</section>
+
+<div class="grille">
+  <form id="formulaire" class="carte" method="post">
+    {% csrf_token %}
+    <h2>1. La commune</h2>
+    <label>Partir d'une commune existante <small>(facultatif)</small>
+      <input id="recherche" list="liste-communes" placeholder="Tapez un nom : Mehdya, Ahlaf…" autocomplete="off">
+      <datalist id="liste-communes"></datalist>
+    </label>
+    <p id="commune-choisie" class="note"></p>
+
+    <div class="deux">
+      <label>Région
+        <select name="region" required>
+          {% for r in regions %}<option {% if r == "Marrakech - Tensift - Al Haouz" %}selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Type de commune
+        <select name="type_commune" required>
+          <option>Commune rurale</option><option value="Municipalite">Municipalité</option><option>Arrondissement</option>
+        </select>
+      </label>
+    </div>
+    <div class="trois">
+      <label>Écoles primaires <input type="number" name="nb_primaire" min="0" max="300" value="3" required></label>
+      <label>Collèges <input type="number" name="nb_college" min="0" max="100" value="0" required></label>
+      <label>Secteurs scolaires <input type="number" name="nb_secteurs_scolaires" min="0" max="100" value="3" required></label>
+    </div>
+    <button type="submit" class="bouton">Calculer le risque</button>
+    <p id="erreur" class="erreur" hidden></p>
+  </form>
+
+  <section class="carte resultat" id="resultat">
+    <h2>2. Diagnostic</h2>
+    <div id="vide" class="vide">Le résultat s'affichera ici.</div>
+    <div id="plein" hidden>
+      <div class="jauge" id="jauge"><div class="jauge-centre"><strong id="proba">–</strong><span>risque</span></div></div>
+      <p id="verdict" class="verdict"></p>
+      <h3>Pourquoi ? <small>(contributions SHAP du modèle)</small></h3>
+      <ul id="raisons" class="raisons"></ul>
+      <p class="meta" id="meta"></p>
+    </div>
+  </section>
+</div>
+
+<section class="carte simulateur" id="simulateur" hidden>
+  <h2>3. Simulateur de scénario</h2>
+  <p>Et si l'offre scolaire de cette commune évoluait ? Modifiez le scénario, le risque est recalculé par l'API.</p>
+  <div class="curseurs">
+    <label>Collèges supplémentaires <output id="o-col">+0</output>
+      <input type="range" id="s-col" min="0" max="5" value="0"></label>
+    <label>Écoles primaires supplémentaires <output id="o-pri">+0</output>
+      <input type="range" id="s-pri" min="0" max="20" value="0"></label>
+    <label class="case"><input type="checkbox" id="s-urb"> La commune devient une municipalité (urbanisation)</label>
+  </div>
+  <div class="comparaison">
+    <div><span>Situation actuelle</span><strong id="avant">–</strong></div>
+    <div class="fleche">→</div>
+    <div><span>Scénario</span><strong id="apres">–</strong></div>
+    <div><span>Écart</span><strong id="delta">–</strong></div>
+  </div>
+</section>
+
+{{ communes|json_script:"donnees-communes" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/diagnostic.js' %}"></script>{% endblock %}

@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "scikit-learn": "1.6.1",
+  "lightgbm": "4.6.0",
+  "pandas": "2.2.3",
+  "modele": "edurisk v2",
+  "features": [
+    "nb_primaire",
+    "nb_college",
+    "nb_secteurs_scolaires",
+    "est_rural",
+    "type_commune",
+    "region"
+  ]
+}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titre %}Le modèle{% endblock %}
+{% block contenu %}
+<section class="intro">
+  <h1>Le modèle derrière EduRisk</h1>
+  <p>Chaîne MLOps complète, de la donnée ouverte à l'application.</p>
+</section>
+
+<ol class="chaine">
+  <li><b>data.gov.ma</b><span>collecte par API, MD5</span></li>
+  <li><b>Préparation</b><span>9 859 établissements → 1 506 communes</span></li>
+  <li><b>MLflow</b><span>suivi des essais, registre</span></li>
+  <li><b>AutoML FLAML</b><span>LightGBM, porte de qualité</span></li>
+  <li><b>SHAP</b><span>explications, fiche du modèle</span></li>
+  <li><b>API FastAPI</b><span>HTTPS, clé, validation</span></li>
+  <li><b>Docker</b><span>non-root, sans secret</span></li>
+  <li><b>Django</b><span>ce site</span></li>
+</ol>
+
+<div class="grille">
+  <section class="carte">
+    <h2>Version servie en ce moment</h2>
+    {% if infos %}
+      <dl class="infos">
+        <dt>Modèle</dt><dd>{{ infos.version_modele }} (alias <code>production</code>)</dd>
+        <dt>Famille</dt><dd>{{ infos.famille }}</dd>
+        <dt>Seuil de décision</dt><dd>{{ infos.seuil }}</dd>
+        <dt>Bibliothèques</dt><dd>scikit-learn {{ infos.scikit_learn }} · lightgbm {{ infos.lightgbm }}</dd>
+        <dt>Variables d'entrée</dt><dd>{{ infos.variables_entree|join:", " }}</dd>
+      </dl>
+    {% else %}
+      <p class="erreur">L'API ne répond pas : impossible de lire la version servie.</p>
+    {% endif %}
+  </section>
+
+  <section class="carte">
+    <h2>Performances (test : 377 communes)</h2>
+    <div class="chiffres">
+      <div><strong>0,900</strong><span>ROC-AUC</span></div>
+      <div><strong>0,923</strong><span>F1</span></div>
+      <div><strong>97,8 %</strong><span>rappel</span></div>
+      <div><strong>0,50</strong><span>ROC-AUC du modèle « bête »</span></div>
+    </div>
+    <h3>Limites</h3>
+    <ul>
+      <li>Données de 2011 : la carte scolaire a changé depuis.</li>
+      <li>Le modèle ignore les distances et le transport vers les communes voisines.</li>
+      <li>Outil d'aide à la décision : la décision reste humaine.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

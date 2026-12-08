@@ -1,0 +1,17 @@
+# Secrets : jamais dans Git
+.env
+certs/
+*.key
+*.pem
+
+# Environnements et caches Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+staticfiles/
+
+# Fichiers temporaires Office / systeme
+~$*
+Thumbs.db
+.DS_Store
